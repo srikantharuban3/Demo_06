@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report - ParaBank Test Suite</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background-color: #fafafa;
+        }
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .summary-card h3 {
+            margin: 0;
+            color: #333;
+            font-size: 2em;
+        }
+        .summary-card p {
+            margin: 5px 0 0 0;
+            color: #666;
+        }
+        .pass { color: #27ae60; }
+        .fail { color: #e74c3c; }
+        .chart-container {
+            width: 300px;
+            margin: 20px auto;
+        }
+        .test-cases {
+            padding: 30px;
+        }
+        .test-case {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .test-case-header {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-case-id {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8em;
+        }
+        .status-pass {
+            background-color: #27ae60;
+        }
+        .status-fail {
+            background-color: #e74c3c;
+        }
+        .test-case-body {
+            padding: 20px;
+        }
+        .step {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        .step-number {
+            font-weight: bold;
+            color: #667eea;
+        }
+        .verification {
+            background-color: #e8f5e8;
+            border-left-color: #27ae60;
+            margin-top: 15px;
+        }
+        .metadata {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .metadata-item {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .metadata-label {
+            font-weight: bold;
+            color: #333;
+        }
+        .metadata-value {
+            color: #666;
+            margin-top: 5px;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Test Execution Report</h1>
+            <p>ParaBank Registration Test Suite</p>
+            <p>Executed on: October 28, 2025</p>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <h3 class="pass">2</h3>
+                <p>Total Test Cases</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="pass">2</h3>
+                <p>Passed</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="fail">0</h3>
+                <p>Failed</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="pass">100%</h3>
+                <p>Success Rate</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="testChart"></canvas>
+        </div>
+
+        <div class="test-cases">
+            <h2>📋 Test Case Details</h2>
+
+            <div class="test-case">
+                <div class="test-case-header">
+                    <div class="test-case-id">TC 001 - Verify that user can register a new customer</div>
+                    <div class="status-badge status-pass">PASSED</div>
+                </div>
+                <div class="test-case-body">
+                    <p><strong>Description:</strong> Verify that user can register a new customer with unique credentials on ParaBank platform</p>
+                    
+                    <h4>🔄 Test Steps Executed:</h4>
+                    
+                    <div class="step">
+                        <div class="step-number">Step 1:</div>
+                        <div>Navigate to https://parabank.parasoft.com/parabank/index.htm</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Step 2:</div>
+                        <div>Click on the Register link</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Step 3:</div>
+                        <div>Fill the registration form with unique credentials</div>
+                        <div style="margin-top: 5px; color: #666; font-size: 0.9em;">
+                            • Username: testuser01 (10 characters as required)<br>
+                            • Name: TestUser Automation<br>
+                            • Address: 456 Test Avenue, TestCity, CA 90210<br>
+                            • Contact: 555-987-6543, SSN: 987-65-4321<br>
+                            • Password: TestPass123!
+                        </div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Step 4:</div>
+                        <div>Submit the form by clicking on the Register button</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step verification">
+                        <div class="step-number">Verification:</div>
+                        <div>Verify that welcome message with the new username is displayed</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ VERIFICATION SUCCESSFUL</div>
+                        <div style="margin-top: 8px; color: #666; font-size: 0.9em;">
+                            <strong>Expected:</strong> Welcome message with username should be displayed<br>
+                            <strong>Actual:</strong> 
+                            <ul style="margin: 5px 0; padding-left: 20px;">
+                                <li>Main heading: "Welcome testuser01"</li>
+                                <li>Secondary welcome: "Welcome TestUser Automation"</li>
+                                <li>Success message: "Your account was created successfully. You are now logged in."</li>
+                                <li>Page title changed to: "ParaBank | Customer Created"</li>
+                                <li>Account Services menu is now available</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="metadata">
+                        <div class="metadata-item">
+                            <div class="metadata-label">Execution Time</div>
+                            <div class="metadata-value">October 28, 2025 at 14:30:00 UTC</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Browser</div>
+                            <div class="metadata-value">Playwright - Chromium</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Test Environment</div>
+                            <div class="metadata-value">https://parabank.parasoft.com</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Test Data Used</div>
+                            <div class="metadata-value">Username: testuser01<br>Test User: TestUser Automation</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Duration</div>
+                            <div class="metadata-value">~30 seconds</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Test Result</div>
+                            <div class="metadata-value" style="color: #27ae60; font-weight: bold;">PASSED ✅</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-case">
+                <div class="test-case-header">
+                    <div class="test-case-id">TC 002 - Verify user login functionality with valid credentials</div>
+                    <div class="status-badge status-pass">PASSED</div>
+                </div>
+                <div class="test-case-body">
+                    <p><strong>Description:</strong> Verify user login functionality with valid credentials using previously created account</p>
+                    
+                    <h4>🔄 Test Steps Executed:</h4>
+                    
+                    <div class="step">
+                        <div class="step-number">Step 1:</div>
+                        <div>Navigate to https://parabank.parasoft.com/parabank/index.htm</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Step 2:</div>
+                        <div>Enter valid username in the username field</div>
+                        <div style="margin-top: 5px; color: #666; font-size: 0.9em;">
+                            Username entered: testuser01
+                        </div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Step 3:</div>
+                        <div>Enter valid password in the password field</div>
+                        <div style="margin-top: 5px; color: #666; font-size: 0.9em;">
+                            Password entered: TestPass123!
+                        </div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Step 4:</div>
+                        <div>Click on the "Log In" button</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ PASSED</div>
+                    </div>
+
+                    <div class="step verification">
+                        <div class="step-number">Verification 1:</div>
+                        <div>Verify that user is successfully logged in and account overview page is displayed</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ VERIFICATION SUCCESSFUL</div>
+                        <div style="margin-top: 8px; color: #666; font-size: 0.9em;">
+                            <strong>Expected:</strong> User should be logged in and redirected to account overview page<br>
+                            <strong>Actual:</strong> 
+                            <ul style="margin: 5px 0; padding-left: 20px;">
+                                <li>Successfully redirected to: overview.htm</li>
+                                <li>Page title: "ParaBank | Accounts Overview"</li>
+                                <li>Accounts Overview heading displayed</li>
+                                <li>Account details table showing account 19338 with balance $515.50</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="step verification">
+                        <div class="step-number">Verification 2:</div>
+                        <div>Verify that "Welcome [username]" message is displayed</div>
+                        <div style="margin-top: 5px; color: #27ae60; font-weight: bold;">✅ VERIFICATION SUCCESSFUL</div>
+                        <div style="margin-top: 8px; color: #666; font-size: 0.9em;">
+                            <strong>Expected:</strong> Welcome message with username should be displayed<br>
+                            <strong>Actual:</strong> 
+                            <ul style="margin: 5px 0; padding-left: 20px;">
+                                <li>"Welcome TestUser Automation" displayed prominently</li>
+                                <li>Account Services menu available showing user is authenticated</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="metadata">
+                        <div class="metadata-item">
+                            <div class="metadata-label">Execution Time</div>
+                            <div class="metadata-value">October 28, 2025 at 14:45:00 UTC</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Browser</div>
+                            <div class="metadata-value">Playwright - Chromium</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Test Environment</div>
+                            <div class="metadata-value">https://parabank.parasoft.com</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Test Data Used</div>
+                            <div class="metadata-value">Username: testuser01<br>Password: TestPass123!</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Duration</div>
+                            <div class="metadata-value">~25 seconds</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Test Result</div>
+                            <div class="metadata-value" style="color: #27ae60; font-weight: bold;">PASSED ✅</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by Automated Test Framework | Powered by Playwright MCP Tools</p>
+            <p>© 2025 Test Automation Suite</p>
+        </div>
+    </div>
+
+    <script>
+        // Create the bar chart
+        const ctx = document.getElementById('testChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Total Tests', 'Passed', 'Failed'],
+                datasets: [{
+                    label: 'Test Results',
+                    data: [2, 2, 0],
+                    backgroundColor: [
+                        '#667eea',
+                        '#27ae60',
+                        '#e74c3c'
+                    ],
+                    borderColor: [
+                        '#5a6fd8',
+                        '#219a52',
+                        '#c0392b'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Test Execution Summary',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

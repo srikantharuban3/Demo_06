@@ -1,0 +1,79 @@
+# Instruction 
+
+- You are a test automation engineer.  
+- Execute all test cases listed in the **"Test Suite"** section.  
+- Use **Playwright MCP tools** to perform each test step.  
+- If any step or verification fails, mark the **entire test case as failed**.  
+- After completing one test case, proceed to the next until all are executed.  
+- When all test cases are completed, generate a **Test Execution Report** in `.html` format.  
+- The report must include all relevant details such as:  
+  - Test case ID and description  
+  - Steps executed  
+  - Pass/Fail status  
+  - Error messages or screenshots (if applicable)  
+  - Execution timestamp 
+  - Add Bar chart
+
+
+# Test suite
+
+## TC 001 - Verify that user can register a new customer
+
+- Navigate to `https://parabank.parasoft.com/parabank/index.htm`
+- Click on the Register link.
+- Fill the registration page. 
+- Use unique username and password. 
+- user name should be 10 charactors and should be unique.
+- submit the form by clicking on the register page. 
+- Verify that welcome message with the new username is displayed.
+
+## TC 002 - Verify user login functionality with valid credentials
+
+- Navigate to `https://parabank.parasoft.com/parabank/index.htm`
+- Enter valid username in the username field
+- Enter valid password in the password field
+- Click on the "Log In" button
+- Verify that user is successfully logged in and account overview page is displayed
+- Verify that "Welcome [username]" message is displayed
+
+## TC 003 - Verify user login functionality with invalid credentials
+
+- Navigate to `https://parabank.parasoft.com/parabank/index.htm`
+- Enter invalid username in the username field
+- Enter invalid password in the password field
+- Click on the "Log In" button
+- Verify that appropriate error message is displayed
+- Verify that user remains on the login page
+
+## TC 004 - Verify account overview functionality
+
+- Navigate to `https://parabank.parasoft.com/parabank/index.htm`
+- Login with valid credentials
+- Click on "Accounts Overview" link
+- Verify that account details are displayed
+- Verify that account numbers are visible
+- Verify that account balances are displayed
+
+## TC 005 - Verify "Open New Account" functionality
+
+- Navigate to `https://parabank.parasoft.com/parabank/index.htm`
+- Login with valid credentials
+- Click on "Open New Account" link
+- Select account type (Checking or Savings)
+- Select funding account from dropdown
+- Click on "Open New Account" button
+- Verify that new account is created successfully
+- Verify that account number is generated and displayed
+
+## TC 006 - Verify "Transfer Funds" functionality
+
+- Navigate to `https://parabank.parasoft.com/parabank/index.htm`
+- Login with valid credentials
+- Click on "Transfer Funds" link
+- Enter transfer amount
+- Select "From Account" from dropdown
+- Select "To Account" from dropdown
+- Click on "Transfer" button
+- Verify that funds transfer is completed successfully
+- Verify that confirmation message is displayed
+
